@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SENAI Jaú | Portal de Cursos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+      }
+
+      :root {
+        --senai-red: #d71920;
+        --senai-dark: #111111;
+        --senai-gray: #f4f4f4;
+        --senai-white: #ffffff;
+        --text-color: #333333;
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      }
+
+      body {
+        font-family: "Montserrat", sans-serif;
+        background: var(--senai-white);
+        color: var(--text-color);
+        overflow-x: hidden;
+      }
+
+      header {
+        width: 100%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        background: rgba(17, 17, 17, 0.95);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: auto;
+      }
+
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 0;
+      }
+
+      .logo {
+        color: var(--senai-white);
+        font-size: 2rem;
+        font-weight: 800;
+        letter-spacing: 2px;
+      }
+
+      .logo span {
+        color: var(--senai-red);
+      }
+
+      .menu {
+        display: flex;
+        gap: 28px;
+        list-style: none;
+      }
+
+      .menu a {
+        text-decoration: none;
+        color: var(--senai-white);
+        font-weight: 500;
+        transition: 0.3s;
+      }
+
+      .menu a:hover {
+        color: var(--senai-red);
+      }
+
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)),
+          url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1600&auto=format&fit=crop")
+            center/cover;
+        color: var(--senai-white);
+        padding-top: 80px;
+      }
+
+      .hero-content {
+        max-width: 700px;
+      }
+
+      .hero-content h1 {
+        font-size: 4rem;
+        line-height: 1.1;
+        margin-bottom: 25px;
+      }
+
+      .hero-content h1 span {
+        color: var(--senai-red);
+      }
+
+      .hero-content p {
+        font-size: 1.1rem;
+        margin-bottom: 35px;
+        line-height: 1.7;
+        color: #dddddd;
+      }
+
+      .buttons {
+        display: flex;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        padding: 16px 32px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 700;
+        transition: 0.3s ease;
+        display: inline-block;
+      }
+
+      .btn-primary {
+        background: var(--senai-red);
+        color: var(--senai-white);
+        box-shadow: var(--shadow);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-4px);
+        background: #b61218;
+      }
+
+      .btn-secondary {
+        border: 2px solid var(--senai-white);
+        color: var(--senai-white);
+      }
+
+      .btn-secondary:hover {
+        background: var(--senai-white);
+        color: var(--senai-dark);
+      }
+
+      section {
+        padding: 100px 0;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+
+      .section-title h2 {
+        font-size: 2.8rem;
+        color: var(--senai-dark);
+        margin-bottom: 15px;
+      }
+
+      .section-title p {
+        color: #666;
+        max-width: 700px;
+        margin: auto;
+        line-height: 1.7;
+      }
+
+      .courses {
+        background: var(--senai-gray);
+      }
+
+      .course-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+      }
+
+      .course-card {
+        background: white;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: 0.4s ease;
+      }
+
+      .course-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .course-image {
+        height: 220px;
+        overflow: hidden;
+      }
+
+      .course-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: 0.4s;
+      }
+
+      .course-card:hover img {
+        transform: scale(1.1);
+      }
+
+      .course-content {
+        padding: 28px;
+      }
+
+      .course-content h3 {
+        margin-bottom: 15px;
+        color: var(--senai-dark);
+      }
+
+      .course-content p {
+        color: #666;
+        line-height: 1.6;
+        margin-bottom: 20px;
+      }
+
+      .tag {
+        display: inline-block;
+        background: rgba(215, 25, 32, 0.12);
+        color: var(--senai-red);
+        padding: 8px 14px;
+        border-radius: 30px;
+        font-size: 0.85rem;
+        font-weight: 700;
+      }
+
+      .stats {
+        background: linear-gradient(135deg, #111111, #1c1c1c);
+        color: white;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 30px;
+        text-align: center;
+      }
+
+      .stat-card {
+        padding: 40px 20px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .stat-card h3 {
+        font-size: 3rem;
+        color: var(--senai-red);
+        margin-bottom: 10px;
+      }
+
+      .advantages-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 30px;
+      }
+
+      .advantage-card {
+        background: white;
+        padding: 35px;
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+        transition: 0.3s;
+      }
+
+      .advantage-card:hover {
+        transform: translateY(-8px);
+      }
+
+      .advantage-card h3 {
+        margin-bottom: 15px;
+        color: var(--senai-red);
+      }
+
+      .cta {
+        background:
+          linear-gradient(rgba(215, 25, 32, 0.92), rgba(215, 25, 32, 0.92)),
+          url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1600&auto=format&fit=crop")
+            center/cover;
+        color: white;
+        text-align: center;
+      }
+
+      .cta h2 {
+        font-size: 3rem;
+        margin-bottom: 20px;
+      }
+
+      .cta p {
+        max-width: 700px;
+        margin: auto auto 35px;
+        line-height: 1.8;
+      }
+
+      footer {
+        background: #0b0b0b;
+        color: white;
+        padding: 50px 0;
+      }
+
+      .footer-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+
+      .footer-content p {
+        color: #bbbbbb;
+      }
+
+      .socials {
+        display: flex;
+        gap: 15px;
+      }
+
+      .socials a {
+        width: 45px;
+        height: 45px;
+        background: rgba(255, 255, 255, 0.08);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 50%;
+        text-decoration: none;
+        color: white;
+        transition: 0.3s;
+        font-weight: bold;
+      }
+
+      .socials a:hover {
+        background: var(--senai-red);
+        transform: translateY(-4px);
+      }
+
+      .mobile-menu {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+      }
+
+      .mobile-menu span {
+        width: 28px;
+        height: 3px;
+        background: white;
+        border-radius: 5px;
+      }
+
+      @media (max-width: 900px) {
+        .hero-content h1 {
+          font-size: 3rem;
+        }
+
+        .menu {
+          position: absolute;
+          top: 80px;
+          right: 0;
+          background: #111;
+          flex-direction: column;
+          width: 100%;
+          padding: 30px;
+          display: none;
+        }
+
+        .menu.active {
+          display: flex;
+        }
+
+        .mobile-menu {
+          display: flex;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .hero-content h1 {
+          font-size: 2.3rem;
+        }
+
+        .section-title h2,
+        .cta h2 {
+          font-size: 2rem;
+        }
+
+        .buttons {
+          flex-direction: column;
+        }
+
+        .btn {
+          width: 100%;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container navbar">
+        <div class="logo">SENAI <span>JAÚ</span></div>
+
+        <ul class="menu" id="menu">
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#cursos">Cursos</a></li>
+          <li><a href="#vantagens">Vantagens</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+
+        <div class="mobile-menu" id="mobileMenu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero" id="inicio">
+      <div class="container">
+        <div class="hero-content">
+          <h1>Construa o seu futuro com os cursos do <span>SENAI</span></h1>
+
+          <p>
+            Capacitação profissional com tecnologia, inovação e ensino de
+            qualidade. Prepare-se para o mercado de trabalho com cursos modernos
+            nas áreas de TI, mecânica, automação, administração e muito mais.
+          </p>
+
+          <div class="buttons">
+            <a href="#cursos" class="btn btn-primary">Explorar Cursos</a>
+            <a href="#contato" class="btn btn-secondary">Fale Conosco</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="courses" id="cursos">
+      <div class="container">
+        <div class="section-title">
+          <h2>Cursos em Destaque</h2>
+          <p>
+            Descubra oportunidades de aprendizado com estrutura moderna,
+            professores especializados e foco total no mercado de trabalho.
+          </p>
+        </div>
+
+        <div class="course-grid">
+          <div class="course-card">
+            <div class="course-image">
+              <img
+                src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200&auto=format&fit=crop"
+                alt="Desenvolvimento Web"
+              />
+            </div>
+
+            <div class="course-content">
+              <span class="tag">Tecnologia</span>
+              <h3>Desenvolvimento Web Full-Stack</h3>
+              <p>
+                Aprenda HTML5, CSS3, JavaScript, banco de dados e
+                desenvolvimento moderno.
+              </p>
+            </div>
+          </div>
+
+          <div class="course-card">
+            <div class="course-image">
+              <img
+                src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?q=80&w=1200&auto=format&fit=crop"
+                alt="Automação Industrial"
+              />
+            </div>
+
+            <div class="course-content">
+              <span class="tag">Indústria</span>
+              <h3>Automação Industrial</h3>
+              <p>
+                Domine processos industriais automatizados com tecnologia de
+                ponta.
+              </p>
+            </div>
+          </div>
+
+          <div class="course-card">
+            <div class="course-image">
+              <img
+                src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?q=80&w=1200&auto=format&fit=crop"
+                alt="Administração"
+              />
+            </div>
+
+            <div class="course-content">
+              <span class="tag">Gestão</span>
+              <h3>Administração Empresarial</h3>
+              <p>
+                Desenvolva habilidades estratégicas para liderança e gestão de
+                empresas.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>+120</h3>
+            <p>Cursos Disponíveis</p>
+          </div>
+
+          <div class="stat-card">
+            <h3>95%</h3>
+            <p>Empregabilidade</p>
+          </div>
+
+          <div class="stat-card">
+            <h3>+10k</h3>
+            <p>Alunos Formados</p>
+          </div>
+
+          <div class="stat-card">
+            <h3>40+</h3>
+            <p>Laboratórios Modernos</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="vantagens">
+      <div class="container">
+        <div class="section-title">
+          <h2>Por que estudar no SENAI Jaú?</h2>
+          <p>
+            Estrutura completa, ensino reconhecido nacionalmente e conexão
+            direta com a indústria.
+          </p>
+        </div>
+
+        <div class="advantages-grid">
+          <div class="advantage-card">
+            <h3>Infraestrutura Moderna</h3>
+            <p>
+              Laboratórios tecnológicos e ambientes preparados para experiências
+              reais.
+            </p>
+          </div>
+
+          <div class="advantage-card">
+            <h3>Professores Especialistas</h3>
+            <p>Aprenda com profissionais atuantes e experientes no mercado.</p>
+          </div>
+
+          <div class="advantage-card">
+            <h3>Conexão com Empresas</h3>
+            <p>Oportunidades de estágio, networking e inserção profissional.</p>
+          </div>
+
+          <div class="advantage-card">
+            <h3>Certificação Reconhecida</h3>
+            <p>Cursos valorizados pelas principais empresas do Brasil.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="contato">
+      <div class="container">
+        <h2>Transforme sua carreira hoje mesmo</h2>
+
+        <p>
+          Inscreva-se nos cursos do SENAI Jaú e prepare-se para conquistar novas
+          oportunidades no mercado de trabalho.
+        </p>
+
+        <a href="#" class="btn btn-secondary">Quero me Inscrever</a>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container footer-content">
+        <div>
+          <h2>SENAI JAÚ</h2>
+          <p>Educação profissional de excelência para o futuro da indústria.</p>
+        </div>
+
+        <div class="socials">
+          <a href="#">F</a>
+          <a href="#">I</a>
+          <a href="#">L</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const mobileMenu = document.getElementById("mobileMenu");
+      const menu = document.getElementById("menu");
+
+      mobileMenu.addEventListener("click", () => {
+        menu.classList.toggle("active");
+      });
+    </script>
+  </body>
+</html>
